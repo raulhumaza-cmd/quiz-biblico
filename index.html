@@ -1,133 +1,201 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10182f"><title>Quiz Bíblico</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#24145f">
+<title>Quiz Bíblico | Creado por RaúlH</title>
 <style>
-:root{--bg:#0b1020;--panel:#141d35;--panel2:#1b2948;--line:#2a3a5f;--txt:#f4f7ff;--muted:#a9b6d0;--gold:#e7bd65;--blue:#5c8dff;--green:#35c98b;--red:#ff647c}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#1d3157 0,#0b1020 48%);font:16px system-ui,Arial;color:var(--txt);min-height:100vh}
-header{display:flex;align-items:center;justify-content:space-between;padding:18px max(18px,calc((100% - 1120px)/2));border-bottom:1px solid #ffffff18;background:#0b1020bb;position:sticky;top:0;backdrop-filter:blur(12px);z-index:3}
-.brand{font-weight:900;letter-spacing:.08em}.brand b{color:var(--gold)}.wrap{max-width:1120px;margin:auto;padding:28px 18px 70px}
-h1{font-size:clamp(30px,5vw,52px);margin:10px 0}h2{margin:0 0 14px}p{color:var(--muted);line-height:1.55}
-.card{background:linear-gradient(145deg,#182441,#111a30);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 14px 40px #0003;margin:14px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-button,.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:750;cursor:pointer;background:var(--gold);color:#182033;font-size:15px}
-button.secondary{background:#293b61;color:white;border:1px solid #405783}button.danger{background:#6d2638;color:white}button:disabled{opacity:.4;cursor:not-allowed}
-input,select,textarea{width:100%;padding:12px 13px;border:1px solid #3a4c70;background:#0e1730;color:white;border-radius:10px;margin:6px 0 13px;font:inherit}
-textarea{min-height:80px;resize:vertical}label{font-size:13px;color:#c6d1e6;font-weight:700}
-small,.muted{color:var(--muted)}.hidden{display:none!important}.pill{display:inline-block;background:#26395e;border:1px solid #3d5685;padding:5px 10px;border-radius:30px;font-size:12px;color:#dce7ff}
-.stat{font-size:34px;font-weight:900;color:var(--gold)}.answer{padding:16px;border-radius:13px;background:#25395f;color:white;border:2px solid transparent;text-align:left;width:100%;margin:5px 0}.answer:active{border-color:var(--gold)}
-.optiongrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.optiongrid .answer:nth-child(1){background:#a93650}.optiongrid .answer:nth-child(2){background:#2465a8}.optiongrid .answer:nth-child(3){background:#9b6a20}.optiongrid .answer:nth-child(4){background:#23765e}
-#notice{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#26395e;padding:12px 18px;border-radius:12px;display:none;z-index:10;max-width:90%;box-shadow:0 8px 30px #0008}
-table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line)}.pin{font-size:42px;letter-spacing:.16em;font-weight:950;color:var(--gold)}
-footer{text-align:center;color:#7383a4;font-size:12px;padding:25px}
+:root{--navy:#211451;--purple:#5635c9;--pink:#ef4b91;--yellow:#ffd447;--cyan:#38c9dc;--green:#25bd8b;--ink:#211b3a;--muted:#746d88;--paper:#f7f5ff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:var(--navy);color:white;padding:18px max(5vw,20px);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.4px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--yellow),var(--pink));display:grid;place-items:center;color:var(--navy);font-size:24px}
+.brand small{display:block;color:#d6cafa;font-size:11px;font-weight:600;letter-spacing:1.5px}
+nav{display:flex;gap:20px;align-items:center}nav a{color:#eee8ff;text-decoration:none;font-size:14px;font-weight:650}
+.hero{background:radial-gradient(circle at 80% 20%,#754de0 0,transparent 30%),linear-gradient(125deg,#241451,#4930a2 65%,#653ac1);color:white;padding:65px 20px 75px;text-align:center;overflow:hidden}
+.pill{display:inline-block;border:1px solid #ffffff55;background:#ffffff18;padding:8px 14px;border-radius:30px;font-size:12px;font-weight:800;letter-spacing:1px}
+h1{font-size:clamp(42px,8vw,76px);line-height:.98;margin:22px 0 14px;font-weight:950;letter-spacing:-2px}
+.hero p{max-width:620px;margin:0 auto;color:#e7ddff;font-size:clamp(16px,2vw,19px);line-height:1.6}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:30px}
+button,.btn{border:0;border-radius:14px;padding:15px 22px;font-size:15px;font-weight:850;cursor:pointer;transition:.18s;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+button:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.primary{background:var(--yellow);color:#2b2052;box-shadow:0 8px 0 #d7a928}.secondary{background:white;color:var(--purple);box-shadow:0 8px 0 #d7cafa}
+main{max-width:1100px;margin:-28px auto 0;padding:0 20px 55px;position:relative}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{background:white;border-radius:20px;padding:23px;box-shadow:0 12px 35px #2d1a6310;border:1px solid #eee9fb}
+.card .emoji{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:24px;margin-bottom:14px}
+.card h3{margin:0 0 8px;font-size:18px}.card p{margin:0;color:var(--muted);line-height:1.55;font-size:14px}
+.section-title{text-align:center;margin:58px 0 22px}.section-title h2{font-size:30px;margin:0 0 8px}.section-title p{color:var(--muted);margin:0}
+.panel{max-width:620px;margin:26px auto 0;background:white;border:1px solid #eee8fa;border-radius:22px;padding:26px;box-shadow:0 15px 40px #2d1a6310;display:none}
+.panel.active{display:block}.panel h2{margin:0 0 8px}.panel>p{color:var(--muted);margin:0 0 20px}
+label{display:block;font-weight:750;font-size:13px;margin:15px 0 7px}
+input{width:100%;padding:14px 15px;border:1.5px solid #e1dced;border-radius:12px;font-size:16px;outline:none}
+input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #5635c91c}
+.form-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}.form-actions button{flex:1}
+.cancel{background:#eeeaf7;color:#4b4263}
+.status{font-size:13px;margin-top:15px;padding:11px 13px;border-radius:10px;background:#f2effb;color:#51476e;line-height:1.5}
+.lobby{display:none;margin-top:18px;padding:16px;border-radius:14px;background:#f5f2ff;border:1px solid #e4dcff}
+.lobby.show{display:block}.pin{font-size:34px;font-weight:950;letter-spacing:5px;color:var(--purple);margin:8px 0}
+.lobby-screen{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;margin:18px 0}.qr-box{background:white;border:1px solid #e7e1f3;border-radius:16px;padding:14px;text-align:center;min-width:0}.qr-box img,.qr-box canvas{max-width:100%;height:auto!important;margin:auto}.qr-box small{display:block;color:var(--muted);margin-top:8px}.lobby-info{text-align:center;background:#f5f2ff;border-radius:16px;padding:16px}.lobby-info .pin{font-size:clamp(30px,6vw,46px);letter-spacing:5px}.share-url{font-size:11px;color:var(--muted);overflow-wrap:anywhere;margin-top:8px}.lobby-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:12px 0}.lobby-actions button{font-size:13px;padding:11px 14px}.players-title{font-weight:850;margin:16px 0 6px}.player-list{padding-left:22px;line-height:1.9}.notice{font-size:12px;color:#725b17;background:#fff7df;padding:10px;border-radius:10px;margin-top:12px;line-height:1.45}
+ .game-admin{margin-top:22px;padding-top:10px}.game-admin hr{border:0;border-top:1px solid #e8e1f5;margin:22px 0}.question-editor{border:1px solid #e5def3;border-radius:15px;padding:15px;margin:12px 0;background:#fff}.question-editor h4{margin:0 0 8px}.question-editor label{margin-top:10px}.question-editor .correct-row{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:10px}.question-editor .correct-row input{width:auto}.game-live{margin-top:18px;padding:16px;background:#f5f2ff;border:1px solid #e4dcff;border-radius:16px}.live-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.timer{background:#211451;color:#fff;border-radius:12px;padding:9px 15px;font-size:22px;font-weight:900;min-width:54px;text-align:center}.answer-preview,.player-options{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}.answer-preview div{padding:12px;border-radius:10px;background:#fff;border:1px solid #e5def3;font-weight:700}.player-options button{min-height:60px;white-space:normal;text-align:left;justify-content:flex-start;background:#fff;color:#211451;border:2px solid #ddd4f0;box-shadow:none}.player-options button:disabled{opacity:.65}.player-options button.chosen{border-color:#5635c9;background:#eee9ff}.ranking{margin-top:14px;background:white;border-radius:12px;padding:12px}.ranking ol{margin:8px 0 0;padding-left:24px;line-height:1.9}.ranking li:first-child{font-weight:900;color:#6a43c8}@media(max-width:560px){.answer-preview,.player-options{grid-template-columns:1fr}}@media(max-width:560px){.lobby-screen{grid-template-columns:1fr}.qr-box{max-width:260px;margin:auto;width:100%}}
+.player-list{padding-left:20px;line-height:1.9}.warning{max-width:850px;margin:25px auto 0;background:#fff7df;border:1px solid #f2dfa2;padding:14px 17px;border-radius:13px;color:#6b5310;font-size:13px;line-height:1.5}
+footer{background:#1d1248;color:#ddd5f5;text-align:center;padding:27px 20px;font-size:13px}footer strong{color:var(--yellow)}footer small{display:block;margin-top:7px;color:#aaa0cc}
+@media(max-width:720px){nav{display:none}.cards{grid-template-columns:1fr}.hero{padding-top:50px}.card{padding:20px}main{padding-bottom:35px}}
 </style>
 </head>
 <body>
-<header><div class="brand">✦ QUIZ <b>BÍBLICO</b></div><div class="row"><span class="pill" id="connection">Sin configurar</span><button class="secondary" id="homeBtn">Inicio</button></div></header>
-<main class="wrap">
-<section id="home">
- <span class="pill">CONCURSOS BÍBLICOS INTERACTIVOS</span>
- <h1>La Palabra también<br><span style="color:var(--gold)">se vive jugando.</span></h1>
- <p>Crea concursos, invita participantes con un PIN o QR y descubre quién conoce mejor las Escrituras.</p>
- <div class="grid">
-  <div class="card"><h2>🎙 Organizador</h2><p>Administra tus preguntas y dirige partidas en vivo.</p><button onclick="show('auth')">Entrar como organizador</button></div>
-  <div class="card"><h2>📱 Participante</h2><p>Únete a una partida con el código que proyecta el organizador.</p><button class="secondary" onclick="show('join')">Unirme a un concurso</button></div>
- </div>
- <div class="card"><h2>Incluye</h2><div class="grid"><p>✓ Selección múltiple<br>✓ Verdadero o falso<br>✓ Respuesta escrita</p><p>✓ Partidas individuales<br>✓ Competencia por equipos<br>✓ Puntuación y cronómetro</p></div></div>
+<header>
+  <div class="brand"><div class="logo">✦</div><div>QUIZ BÍBLICO<small>APRENDE · COMPITE · COMPARTE</small></div></div>
+  <nav><a href="#como-funciona">Cómo funciona</a><a href="#jugar">Jugar</a><a href="#autor">Acerca de</a></nav>
+</header>
+<section class="hero">
+  <span class="pill">✦ CONCURSOS BÍBLICOS EN VIVO</span>
+  <h1>¡Pon a prueba<br>tu conocimiento!</h1>
+  <p>Aprende de la Palabra, participa con tus amigos y demuestra cuánto sabes de la Biblia. ¡Que comience el desafío!</p>
+  <div class="actions">
+    <button class="primary" id="btn-crear">＋ Crear un concurso</button>
+    <button class="secondary" id="btn-unir">▶ Unirme a un concurso</button>
+  </div>
 </section>
+<main>
+  <section class="cards" id="como-funciona">
+    <article class="card"><div class="emoji" style="background:#fff3c7">📖</div><h3>Aprende jugando</h3><p>Preguntas bíblicas para descubrir, recordar y fortalecer tus conocimientos.</p></article>
+    <article class="card"><div class="emoji" style="background:#ffe2ef">⚡</div><h3>Compite en vivo</h3><p>Entra con un código, responde a tiempo y compite con participantes conectados.</p></article>
+    <article class="card"><div class="emoji" style="background:#dffaff">🏆</div><h3>Sube en el ranking</h3><p>Consulta los puntos, reconoce a los ganadores y comparte los resultados.</p></article>
+  </section>
 
-<section id="auth" class="hidden">
- <div class="card"><h2>Cuenta del organizador</h2><p>Registra una cuenta o inicia sesión. Los jugadores no necesitan cuenta.</p>
- <label>Correo electrónico</label><input id="email" type="email" placeholder="correo@ejemplo.com">
- <label>Contraseña</label><input id="password" type="password" placeholder="Mínimo 6 caracteres">
- <div class="row"><button onclick="authAction('login')">Iniciar sesión</button><button class="secondary" onclick="authAction('register')">Crear cuenta</button></div>
- </div>
-</section>
+  <section class="panel" id="panel-crear">
+    <h2>Crear un concurso</h2><p>Prepara una sala para que otros participantes puedan unirse.</p>
+    <label for="nombre-anfitrion">Tu nombre</label><input id="nombre-anfitrion" maxlength="24" placeholder="Ej. Raúl">
+    <label for="titulo-concurso">Nombre del concurso</label><input id="titulo-concurso" maxlength="50" placeholder="Ej. Conociendo el Evangelio">
+    <div class="form-actions"><button class="cancel" id="cancelar-crear">Cancelar</button><button class="primary" id="crear-concurso">Crear sala</button></div>
+    <div class="status" id="crear-estado">Conectando con Firebase…</div>
+    <div class="lobby" id="lobby-anfitrion">
+      <b>¡Tu sala está creada!</b><div id="titulo-sala"></div>
+      <div class="lobby-screen">
+        <div class="qr-box"><div id="qr-anfitrion" aria-label="Código QR para entrar a la sala"></div><small>Escanea este QR para entrar directamente</small></div>
+        <div class="lobby-info"><div>PIN DEL CONCURSO</div><div class="pin" id="pin-generado">------</div><div>También puedes ingresar escribiendo este código.</div></div>
+      </div>
+      <div class="lobby-actions"><button class="primary" id="copiar-enlace" type="button">Copiar enlace de ingreso</button></div>
+      <div class="share-url" id="enlace-sala"></div>
+      <div class="notice" id="aviso-qr">Comparte el QR o el PIN con los participantes.</div>
+      <div class="players-title">👥 Participantes conectados: <span id="contador-jugadores">0</span></div><ol class="player-list" id="lista-anfitrion"></ol>
+      <small>Deja esta pantalla abierta para ver cómo se unen en tiempo real.</small>
+      <div id="admin-juego" class="game-admin">
+        <hr>
+        <h3>🎯 Preparar las preguntas</h3>
+        <p>Agrega tus preguntas y sus cuatro alternativas. Marca cuál es la respuesta correcta.</p>
+        <div id="editor-preguntas"></div>
+        <div class="form-actions">
+          <button class="cancel" id="agregar-pregunta" type="button">＋ Otra pregunta</button>
+          <button class="primary" id="iniciar-juego" type="button">Iniciar concurso</button>
+        </div>
+        <div class="status" id="estado-juego">Agrega al menos una pregunta para comenzar.</div>
+        <div id="panel-control-anfitrion" class="game-live" hidden>
+          <div class="live-top"><b id="admin-numero-pregunta">Pregunta 1</b><span class="timer" id="admin-temporizador">20</span></div>
+          <h3 id="admin-pregunta-texto"></h3>
+          <div id="admin-opciones" class="answer-preview"></div>
+          <p id="admin-resumen-respuestas" class="status">Esperando respuestas…</p>
+          <button class="primary" id="siguiente-pregunta" type="button">Siguiente pregunta</button>
+          <div id="admin-ranking" class="ranking"></div>
+        </div>
+        <div id="admin-final" class="game-live" hidden>
+          <h2>🏆 ¡Concurso terminado!</h2>
+          <div id="ranking-final" class="ranking"></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section id="dashboard" class="hidden">
- <div class="row" style="justify-content:space-between"><div><span class="pill">PANEL DEL ORGANIZADOR</span><h1 style="font-size:34px">Mis concursos</h1></div><button class="secondary" onclick="logout()">Cerrar sesión</button></div>
- <div class="grid">
-  <div class="card"><h2>＋ Crear concurso</h2><label>Nombre del concurso</label><input id="quizTitle" placeholder="Ej. Conociendo el Evangelio"><label>Descripción (opcional)</label><input id="quizDesc" placeholder="Jóvenes - Campamento bíblico"><button onclick="createQuiz()">Crear concurso</button></div>
-  <div class="card"><h2>⚙ Configuración de partida</h2><p>El modo individual o por equipos se selecciona al iniciar una sala.</p><p class="muted">Puedes editar y reutilizar tus concursos guardados.</p></div>
- </div>
- <div id="quizList"></div>
-</section>
+  <section class="panel" id="panel-unir">
+    <h2>Unirme a un concurso</h2><p>Escribe el código que compartió el organizador.</p>
+    <label for="codigo-sala">Código del concurso</label><input id="codigo-sala" maxlength="6" inputmode="numeric" placeholder="Ej. 482915">
+    <label for="nombre-jugador">Tu nombre</label><input id="nombre-jugador" maxlength="24" placeholder="¿Cómo te llamas?">
+    <div class="form-actions"><button class="cancel" id="cancelar-unir">Cancelar</button><button class="primary" id="unirse-concurso">Entrar a la sala</button></div>
+    <div class="status" id="unir-estado">Conectando con Firebase…</div>
+    <div class="lobby" id="lobby-jugador"><b>¡Ya estás dentro!</b><p id="confirmacion-jugador"></p><p id="espera-jugador">Espera a que el organizador comience el concurso.</p><div class="players-title">Participantes en la sala</div><ol class="player-list" id="lista-jugador"></ol>
+      <div id="pantalla-jugador-juego" class="game-live" hidden>
+        <div class="live-top"><b id="jugador-numero-pregunta">Pregunta 1</b><span class="timer" id="jugador-temporizador">20</span></div>
+        <h2 id="jugador-pregunta-texto"></h2>
+        <div id="jugador-opciones" class="player-options"></div>
+        <p id="estado-respuesta" class="status">Elige tu respuesta.</p>
+        <div id="jugador-ranking" class="ranking"></div>
+      </div>
+      <div id="jugador-final" class="game-live" hidden><h2>🏆 ¡Concurso terminado!</h2><div id="jugador-ranking-final" class="ranking"></div></div>
+    </div>
+  </section>
 
-<section id="editor" class="hidden">
- <button class="secondary" onclick="show('dashboard')">← Mis concursos</button>
- <div class="card"><span class="pill">EDITOR DE PREGUNTAS</span><h1 id="editTitle" style="font-size:32px"></h1>
- <label>Texto de la pregunta</label><textarea id="qText" placeholder="¿Quién construyó el arca?"></textarea>
- <label>Modalidad</label><select id="qType" onchange="typeChanged()"><option value="mc">Selección múltiple</option><option value="tf">Verdadero o falso</option><option value="text">Respuesta escrita</option></select>
- <div id="choices"><label>Opciones de respuesta</label><div id="choiceFields"></div></div>
- <label>Respuesta correcta</label><select id="correct"><option value="0">Opción 1</option><option value="1">Opción 2</option><option value="2">Opción 3</option><option value="3">Opción 4</option></select>
- <label>Tiempo (segundos)</label><select id="seconds"><option>5</option><option>10</option><option selected>20</option><option>30</option><option>45</option><option>60</option><option>90</option></select>
- <label>Puntos por respuesta correcta</label><input id="points" type="number" min="0" value="1000">
- <button onclick="addQuestion()">Guardar pregunta</button>
- </div><div id="questionList"></div>
- <div class="row"><button onclick="startRoom('individual')">Iniciar individual</button><button class="secondary" onclick="startRoom('teams')">Iniciar por equipos</button></div>
-</section>
-
-<section id="host" class="hidden">
- <div class="card" style="text-align:center"><span class="pill">SALA EN VIVO</span><h1 id="hostQuizTitle"></h1><div class="muted">PIN DE INGRESO</div><div class="pin" id="hostPin">------</div><div id="qrWrap"></div><p>Los participantes ingresan desde sus celulares.</p><h2 id="playerCount">0 participantes</h2><div id="hostPlayers"></div><button onclick="beginGame()">Comenzar concurso</button> <button class="secondary" onclick="closeRoom()">Cerrar sala</button></div>
- <div class="card hidden" id="hostQuestion"><div class="row" style="justify-content:space-between"><span class="pill" id="questionNumber"></span><span class="stat" id="timer">20</span></div><h2 id="liveQuestion"></h2><div id="hostAnswers"></div><p id="answerCount"></p><button onclick="nextQuestion()">Siguiente pregunta →</button></div>
- <div class="card hidden" id="hostResults"><h2>🏆 Clasificación</h2><div id="leaderboard"></div><button onclick="nextQuestion()">Continuar</button></div>
-</section>
-
-<section id="join" class="hidden">
- <div class="card"><span class="pill">ENTRAR A UNA PARTIDA</span><h1 style="font-size:34px">¡A jugar!</h1><label>PIN del concurso</label><input id="joinPin" inputmode="numeric" maxlength="6" placeholder="000000"><label>Tu nombre o apodo</label><input id="playerName" maxlength="24" placeholder="Escribe tu nombre"><div id="teamField" class="hidden"><label>Nombre del equipo</label><input id="teamName" maxlength="24" placeholder="Ej. Los Valientes"></div><button onclick="joinRoom()">Entrar al concurso</button></div>
-</section>
-
-<section id="player" class="hidden">
- <div class="card"><span class="pill" id="playerStatus">SALA DE ESPERA</span><h2 id="playerWelcome">¡Bienvenido!</h2><div id="playerGame"><p>Esperando que el organizador inicie el concurso...</p></div></div>
-</section>
+  <div class="warning"><b>Importante:</b> esta versión incorpora el juego en vivo. Para un uso público, después habrá que reforzar las reglas de seguridad de Firebase y probar el concurso con varios dispositivos.</div>
+  <div class="section-title"><h2>Una experiencia para todos</h2><p>Diseñado para celulares, tabletas y computadoras.</p></div>
+  <section class="cards">
+    <article class="card"><div class="emoji" style="background:#e8e1ff">👥</div><h3>Para iglesias y grupos</h3><p>Ideal para reuniones, escuelas bíblicas, campamentos y encuentros juveniles.</p></article>
+    <article class="card"><div class="emoji" style="background:#dff8ec">🎯</div><h3>Retos dinámicos</h3><p>Preguntas con opciones, tiempo para responder y puntuación por aciertos.</p></article>
+    <article class="card"><div class="emoji" style="background:#ffe6dc">🌟</div><h3>En español</h3><p>Menús, instrucciones, avisos y herramientas completamente en español.</p></article>
+  </section>
 </main>
-<footer>QUIZ BÍBLICO · Plataforma de aprendizaje y competencia</footer><div id="notice"></div>
+<footer id="autor">QUIZ BÍBLICO · Aprende, compite y comparte.<small>Creado por <strong>RaúlH</strong></small></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getDatabase, ref, set, get, update, onValue, push, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getDatabase, ref, set, get, push, onValue, update, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
 
 const firebaseConfig = {
- apiKey:"PEGA_AQUI_TU_API_KEY",
- authDomain:"TU-PROYECTO.firebaseapp.com",
- databaseURL:"https://TU-PROYECTO-default-rtdb.firebaseio.com",
- projectId:"TU-PROYECTO",
- storageBucket:"TU-PROYECTO.appspot.com",
- messagingSenderId:"TU_MESSAGING_SENDER_ID",
- appId:"TU_APP_ID"
+  apiKey: "AIzaSyCLvUygXLaFFyOIr1SrNI5OMBPPfHXtlcI",
+  authDomain: "quiz-biblico-c3e41.firebaseapp.com",
+  databaseURL: "https://quiz-biblico-c3e41-default-rtdb.firebaseio.com",
+  projectId: "quiz-biblico-c3e41",
+  storageBucket: "quiz-biblico-c3e41.firebasestorage.app",
+  messagingSenderId: "296285321030",
+  appId: "1:296285321030:web:781d8f3a16124f64d8d747",
+  measurementId: "G-PD39DKBNGB"
 };
-const configured=!firebaseConfig.apiKey.startsWith("PEGA_");
-let app,auth,db,user,currentQuiz=null,currentQuizId=null,roomPin=null,roomData=null,playerId=null,playerRoom=null,unsubs=[],timerHandle=null;
-const $=id=>document.getElementById(id);
-function notify(s){$('notice').textContent=s;$('notice').style.display='block';setTimeout(()=>$('notice').style.display='none',3200)}
-window.show=id=>{document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));$(id).classList.remove('hidden')};
-$('homeBtn').onclick=()=>show('home');
-if(configured){app=initializeApp(firebaseConfig);auth=getAuth(app);db=getDatabase(app);$('connection').textContent='Firebase conectado';onAuthStateChanged(auth,u=>{user=u;if(u){loadQuizzes();} });}
-else {$('connection').textContent='Falta configurar Firebase';}
-window.authAction=async mode=>{if(!configured)return notify('Primero configura Firebase siguiendo LEEME.txt.');try{let e=$('email').value.trim(),p=$('password').value;if(mode==='register')await createUserWithEmailAndPassword(auth,e,p);else await signInWithEmailAndPassword(auth,e,p);show('dashboard');}catch(e){notify(e.message)}};
-window.logout=async()=>{await signOut(auth);show('home')};
-async function loadQuizzes(){if(!user)return;const snap=await get(ref(db,'quizzes/'+user.uid));let data=snap.val()||{};$('quizList').innerHTML='';Object.entries(data).forEach(([id,q])=>{let d=document.createElement('div');d.className='card';d.innerHTML=`<h2>${esc(q.title)}</h2><p>${(q.questions||[]).length} preguntas</p><button>Editar y administrar</button>`;d.querySelector('button').onclick=()=>openEditor(id,q);$('quizList').append(d)});}
-function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-window.createQuiz=async()=>{if(!user)return;let title=$('quizTitle').value.trim();if(!title)return notify('Escribe el nombre del concurso.');let r=push(ref(db,'quizzes/'+user.uid));await set(r,{title,description:$('quizDesc').value,questions:[],createdAt:Date.now()});loadQuizzes();notify('Concurso creado.');$('quizTitle').value=''};
-function openEditor(id,q){currentQuizId=id;currentQuiz=q;$('editTitle').textContent=q.title;renderQuestions();show('editor')}
-window.typeChanged=()=>{let t=$('qType').value;$('choices').classList.toggle('hidden',t==='text');$('correct').innerHTML=t==='tf'?'<option value="0">Verdadero</option><option value="1">Falso</option>':'<option value="0">Opción 1</option><option value="1">Opción 2</option><option value="2">Opción 3</option><option value="3">Opción 4</option>';if(t==='tf')$('choiceFields').innerHTML='';else if(t==='text')$('choiceFields').innerHTML='';else makeChoiceFields()};
-function makeChoiceFields(){ $('choiceFields').innerHTML='';for(let i=0;i<4;i++){let l=document.createElement('label');l.textContent='Opción '+(i+1);let inp=document.createElement('input');inp.id='opt'+i;inp.placeholder='Respuesta '+(i+1);$('choiceFields').append(l,inp)}}
-makeChoiceFields();
-window.addQuestion=async()=>{let text=$('qText').value.trim(),type=$('qType').value;if(!text)return notify('Escribe la pregunta.');let opts=type==='tf'?['Verdadero','Falso']:type==='text'?[]:[0,1,2,3].map(i=>$('opt'+i).value.trim());if(type==='mc'&&opts.some(x=>!x))return notify('Completa las cuatro opciones.');let q={text,type,options:opts,correct:type==='text'?$ ('correctText')?.value||'':Number($('correct').value),seconds:Number($('seconds').value),points:Number($('points').value)||0};if(type==='text'){q.correctText=prompt('Escribe la respuesta correcta:')||'';if(!q.correctText)return notify('Falta la respuesta correcta.')}currentQuiz.questions=currentQuiz.questions||[];currentQuiz.questions.push(q);await update(ref(db,'quizzes/'+user.uid+'/'+currentQuizId),{questions:currentQuiz.questions});$('qText').value='';renderQuestions();notify('Pregunta guardada.')};
-function renderQuestions(){let a=currentQuiz.questions||[];$('questionList').innerHTML='<div class="card"><h2>Preguntas guardadas ('+a.length+')</h2>'+a.map((q,i)=>`<p>${i+1}. ${esc(q.text)} <span class="pill">${q.seconds}s · ${q.points} pts</span></p>`).join('')+'</div>'}
-function pin(){return String(Math.floor(100000+Math.random()*900000))}
-window.startRoom=async mode=>{if(!currentQuiz.questions?.length)return notify('Agrega al menos una pregunta.');roomPin=pin();roomData={owner:user.uid,quizId:currentQuizId,title:currentQuiz.title,mode,status:'lobby',players:{},createdAt:Date.now()};await set(ref(db,'rooms/'+roomPin),roomData);$('hostQuizTitle').textContent=currentQuiz.title;$('hostPin').textContent=roomPin;$('qrWrap').innerHTML=`<img alt="QR para unirse" width="170" height="170" style="background:white;padding:8px;border-radius:10px" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(location.href.split('?')[0]+'?pin='+roomPin)}">`;$('hostQuestion').classList.add('hidden');$('hostResults').classList.add('hidden');show('host');listenHost();};
-function listenHost(){unsubs.forEach(f=>f());unsubs=[];unsubs.push(onValue(ref(db,'rooms/'+roomPin+'/players'),s=>{let p=s.val()||{},arr=Object.values(p);$('playerCount').textContent=arr.length+' participantes';$('hostPlayers').innerHTML=arr.map(x=>`<span class="pill">${esc(x.name)}${x.team?' · '+esc(x.team):''}</span>`).join(' ')}));}
-window.beginGame=async()=>{let s=await get(ref(db,'quizzes/'+user.uid+'/'+currentQuizId));currentQuiz=s.val();await update(ref(db,'rooms/'+roomPin),{status:'playing',questionIndex:0,questionStartedAt:Date.now()});showHostQuestion()};
-function showHostQuestion(){let q=currentQuiz.questions[roomData.questionIndex||0];if(!q)return finishGame();$('hostQuestion').classList.remove('hidden');$('hostResults').classList.add('hidden');$('questionNumber').textContent=`PREGUNTA ${(roomData.questionIndex||0)+1} / ${currentQuiz.questions.length}`;$('liveQuestion').textContent=q.text;$('hostAnswers').innerHTML=q.type==='text'?'Respuesta escrita':q.options.map((o,i)=>`<span class="pill">${esc(o)}</span>`).join(' ');let end=Date.now()+q.seconds*1000;clearInterval(timerHandle);timerHandle=setInterval(()=>{let n=Math.max(0,Math.ceil((end-Date.now())/1000));$('timer').textContent=n;if(!n){clearInterval(timerHandle);showHostResults()}},250);onValue(ref(db,'rooms/'+roomPin+'/players'),s=>{$('answerCount').textContent=Object.values(s.val()||{}).filter(p=>p.answer!==undefined).length+' respuestas recibidas'})}
-window.nextQuestion=async()=>{clearInterval(timerHandle);let i=(roomData.questionIndex||0)+1;if(i>=currentQuiz.questions.length)return finishGame();roomData.questionIndex=i;await update(ref(db,'rooms/'+roomPin),{questionIndex:i,questionStartedAt:Date.now()});let snap=await get(ref(db,'rooms/'+roomPin+'/players'));let ps=snap.val()||{};for(let id of Object.keys(ps))await update(ref(db,'rooms/'+roomPin+'/players/'+id),{answer:null});showHostQuestion()};
-function showHostResults(){ $('hostQuestion').classList.add('hidden');$('hostResults').classList.remove('hidden');get(ref(db,'rooms/'+roomPin+'/players')).then(s=>{let p=Object.values(s.val()||{}).sort((a,b)=>(b.score||0)-(a.score||0));$('leaderboard').innerHTML=p.map((x,i)=>`<p>${i+1}. <b>${esc(x.name)}</b> ${x.team?'('+esc(x.team)+')':''} — ${x.score||0} pts</p>`).join('')})}
-async function finishGame(){clearInterval(timerHandle);await update(ref(db,'rooms/'+roomPin),{status:'finished'});showHostResults();notify('Concurso finalizado.')}
-window.closeRoom=async()=>{clearInterval(timerHandle);await remove(ref(db,'rooms/'+roomPin));unsubs.forEach(f=>f());show('dashboard')};
-window.joinRoom=async()=>{let pin=$('joinPin').value.trim(),name=$('playerName').value.trim();if(pin.length!==6||!name)return notify('Ingresa un PIN válido y tu nombre.');let s=await get(ref(db,'rooms/'+pin));if(!s.exists()||s.val().status!=='lobby')return notify('No encontramos una sala abierta con ese PIN.');playerRoom=pin;roomData=s.val();playerId=push(ref(db,'rooms/'+pin+'/players')).key;await set(ref(db,'rooms/'+pin+'/players/'+playerId),{name,team:roomData.mode==='teams'?$('teamName').value.trim():'',score:0,joinedAt:Date.now()});$('playerWelcome').textContent='¡Hola, '+name+'!';$('playerStatus').textContent='CONECTADO';show('player');listenPlayer()};
-function listenPlayer(){unsubs.forEach(f=>f());unsubs=[];unsubs.push(onValue(ref(db,'rooms/'+playerRoom),async s=>{if(!s.exists()){$('playerGame').textContent='La sala se cerró.';return}let r=s.val();if(r.status==='lobby'){$('playerGame').innerHTML='<p>Estás dentro. Esperando al organizador...</p>';return}if(r.status==='finished'){$('playerGame').innerHTML='<h2>¡Concurso finalizado!</h2><p>Tu puntuación: '+(await get(ref(db,'rooms/'+playerRoom+'/players/'+playerId+'/score'))).val()+'</p>';return}let quiz=(await get(ref(db,'quizzes/'+r.owner+'/'+r.quizId))).val(),q=quiz.questions[r.questionIndex];if(!q)return;let ps=r.players?.[playerId]||{};$('playerGame').innerHTML=`<h2>${esc(q.text)}</h2><p>${q.seconds} segundos · ${q.points} puntos</p>`;if(ps.answer!==undefined&&ps.answer!==null){$('playerGame').innerHTML+='<p>✓ Respuesta enviada. Espera la siguiente pregunta.</p>';return}if(q.type==='text'){$('playerGame').innerHTML+='<input id="typedAnswer" placeholder="Escribe tu respuesta"><button id="sendAnswer">Enviar respuesta</button>'}else{$('playerGame').innerHTML+='<div class="optiongrid">'+q.options.map((o,i)=>`<button class="answer" data-i="${i}">${esc(o)}</button>`).join('')+'</div>'}document.querySelectorAll('#playerGame [data-i]').forEach(b=>b.onclick=()=>submitAnswer(Number(b.dataset.i),q));if($('sendAnswer'))$('sendAnswer').onclick=()=>submitAnswer($('typedAnswer').value,q)}))}
-async function submitAnswer(answer,q){let pRef=ref(db,'rooms/'+playerRoom+'/players/'+playerId),snap=await get(pRef);if(snap.val()?.answer!==undefined&&snap.val()?.answer!==null)return;let correct=q.type==='text'?String(answer).trim().toLowerCase()===String(q.correctText).trim().toLowerCase():Number(answer)===Number(q.correct);let pts=correct?q.points:0;if(correct&&q.seconds){let room=(await get(ref(db,'rooms/'+playerRoom))).val();let elapsed=(Date.now()-room.questionStartedAt)/1000;pts=Math.round(q.points*(0.5+0.5*Math.max(0,1-elapsed/q.seconds)))}await update(pRef,{answer,correct,score:(snap.val()?.score||0)+pts});$('playerGame').innerHTML=correct?'<h2 style="color:var(--green)">¡Correcto!</h2><p>+'+pts+' puntos</p>':'<h2>Respuesta enviada</h2><p>¡Vamos con la siguiente!</p>'}
-const params=new URLSearchParams(location.search);if(params.get('pin')){$('joinPin').value=params.get('pin');show('join')}
+const app=initializeApp(firebaseConfig), db=getDatabase(app), $=id=>document.getElementById(id);
+let salaActual=null, jugadorActual=null, rolActual=null, salaListener=null, reloj=null, ultimoEstado='';
+function showPanel(which){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));$('panel-'+which).classList.add('active');$('panel-'+which).scrollIntoView({behavior:'smooth',block:'center'});}
+function hidePanels(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'))}
+$('btn-crear').addEventListener('click',()=>showPanel('crear'));$('btn-unir').addEventListener('click',()=>showPanel('unir'));
+$('cancelar-crear').addEventListener('click',hidePanels);$('cancelar-unir').addEventListener('click',hidePanels);
+function nuevoPin(){return String(Math.floor(100000+Math.random()*900000))}
+function enlaceIngreso(codigo){const url=new URL(window.location.href);url.search='';url.hash='';url.searchParams.set('pin',codigo);return url.toString()}
+function prepararQR(codigo){const destino=enlaceIngreso(codigo),c=$('qr-anfitrion');c.innerHTML='';if(window.QRCode)new QRCode(c,{text:destino,width:190,height:190,colorDark:'#211451',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.H});$('enlace-sala').textContent=destino;$('aviso-qr').textContent='¡Listo! Comparte este QR o copia el enlace para que entren directamente a esta sala.'}
+$('copiar-enlace').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('enlace-sala').textContent);$('copiar-enlace').textContent='¡Enlace copiado!'}catch(e){$('aviso-qr').textContent='Mantén presionado el enlace para copiarlo.'}});
+function mostrarJugadores(codigo,listaId,contadorId=null){onValue(ref(db,`salas/${codigo}/jugadores`),snap=>{const lista=$(listaId);if(!lista)return;lista.innerHTML='';const jugadores=Object.values(snap.val()||{});if(contadorId&&$(contadorId))$(contadorId).textContent=String(jugadores.length);if(!jugadores.length){const li=document.createElement('li');li.textContent='Aún no hay participantes';lista.appendChild(li);return;}jugadores.forEach(j=>{const li=document.createElement('li');li.textContent=j.nombre;lista.appendChild(li)});});}
+function agregarEditor(datos={texto:'',opciones:['','','',''],correcta:0,segundos:20}){
+ const n=document.querySelectorAll('.question-editor').length+1,box=document.createElement('div');box.className='question-editor';
+ box.innerHTML=`<h4>Pregunta ${n}</h4><label>Pregunta</label><input class="q-text" maxlength="220" placeholder="Escribe la pregunta bíblica"><div class="q-options"></div><label>Tiempo para responder (segundos)</label><input class="q-time" type="number" min="5" max="90" value="${datos.segundos||20}"><div class="correct-row">Marca la alternativa correcta con el selector.</div>`;
+ box.querySelector('.q-text').value=datos.texto||'';
+ const opts=box.querySelector('.q-options');
+ ['A','B','C','D'].forEach((letra,i)=>{const wrap=document.createElement('div');wrap.innerHTML=`<label>Alternativa ${letra}</label><input class="q-option" maxlength="100" placeholder="Escribe la alternativa ${letra}"><label class="correct-row"><input type="radio" name="correcta-${n}" value="${i}" ${i===(datos.correcta||0)?'checked':''}> Esta es la respuesta correcta</label>`;wrap.querySelector('.q-option').value=(datos.opciones||[])[i]||'';opts.appendChild(wrap)});
+ $('editor-preguntas').appendChild(box);
+}
+agregarEditor();
+$('agregar-pregunta').addEventListener('click',()=>{if(document.querySelectorAll('.question-editor').length>=30){$('estado-juego').textContent='Puedes agregar hasta 30 preguntas.';return}agregarEditor()});
+function leerPreguntas(){const cards=[...document.querySelectorAll('.question-editor')];return cards.map((c,i)=>({texto:c.querySelector('.q-text').value.trim(),opciones:[...c.querySelectorAll('.q-option')].map(x=>x.value.trim()),correcta:Number(c.querySelector('input[type=radio]:checked')?.value??0),segundos:Math.max(5,Math.min(90,Number(c.querySelector('.q-time').value)||20))}));}
+function rankingHTML(players){const arr=Object.values(players||{}).sort((a,b)=>(b.puntos||0)-(a.puntos||0));const ol=document.createElement('ol');arr.forEach(p=>{const li=document.createElement('li');li.textContent=`${p.nombre} — ${p.puntos||0} puntos`;ol.appendChild(li)});return ol;}
+function pintarRanking(target,players){const el=$(target);el.innerHTML='<b>🏆 Clasificación</b>';el.appendChild(rankingHTML(players));}
+function iniciarReloj(sala){if(reloj)clearInterval(reloj);const tick=()=>{const q=sala.preguntas?.[sala.indicePregunta];if(!q)return;const restante=Math.max(0,Math.ceil((Number(sala.inicioPregunta||0)+q.segundos*1000-Date.now())/1000));$('admin-temporizador').textContent=restante;if(rolActual==='jugador')$('jugador-temporizador').textContent=restante;if(restante<=0&&rolActual==='anfitrion'&&sala.estado==='jugando'){clearInterval(reloj);avanzarPregunta(salaActual,sala)}};tick();reloj=setInterval(tick,300);}
+async function avanzarPregunta(codigo,sala){const next=(sala.indicePregunta||0)+1;if(next>=(sala.preguntas||[]).length){await update(ref(db,`salas/${codigo}`),{estado:'finalizado'});return}const q=sala.preguntas[next];await update(ref(db,`salas/${codigo}`),{indicePregunta:next,inicioPregunta:Date.now(),estado:'jugando'});}
+async function actualizarPuntos(codigo,sala){const players=sala.jugadores||{},answers=sala.respuestas||{};const totals={};Object.keys(players).forEach(id=>totals[id]=0);Object.entries(answers).forEach(([idx,porJugador])=>{const q=sala.preguntas?.[Number(idx)];if(!q)return;Object.entries(porJugador||{}).forEach(([id,a])=>{if(a.correcta&&totals[id]!==undefined)totals[id]+=a.puntos||0})});const changes={};Object.entries(totals).forEach(([id,p])=>{if((players[id].puntos||0)!==p)changes[`jugadores/${id}/puntos`]=p});if(Object.keys(changes).length)await update(ref(db,`salas/${codigo}`),changes);}
+function mostrarPantallaSala(sala){
+ if(salaListener){} 
+ if(rolActual==='anfitrion'){
+  if(sala.estado==='jugando'){const q=sala.preguntas[sala.indicePregunta];$('panel-control-anfitrion').hidden=false;$('admin-final').hidden=true;$('admin-numero-pregunta').textContent=`Pregunta ${sala.indicePregunta+1} de ${sala.preguntas.length}`;$('admin-pregunta-texto').textContent=q.texto;$('admin-opciones').innerHTML='';q.opciones.forEach((op,i)=>{const d=document.createElement('div');d.textContent=`${'ABCD'[i]}. ${op}`;$('admin-opciones').appendChild(d)});const count=Object.keys(sala.respuestas?.[sala.indicePregunta]||{}).length;$('admin-resumen-respuestas').textContent=`Respuestas recibidas: ${count} de ${Object.keys(sala.jugadores||{}).length}`;$('siguiente-pregunta').textContent=sala.indicePregunta===sala.preguntas.length-1?'Finalizar concurso':'Siguiente pregunta';pintarRanking('admin-ranking',sala.jugadores);iniciarReloj(sala)}
+  else if(sala.estado==='finalizado'){if(reloj)clearInterval(reloj);$('panel-control-anfitrion').hidden=true;$('admin-final').hidden=false;pintarRanking('ranking-final',sala.jugadores)}
+ }else{
+  $('pantalla-jugador-juego').hidden=sala.estado!=='jugando';$('jugador-final').hidden=sala.estado!=='finalizado';$('espera-jugador').hidden=sala.estado!=='esperando';
+  if(sala.estado==='jugando'){const q=sala.preguntas[sala.indicePregunta];$('jugador-numero-pregunta').textContent=`Pregunta ${sala.indicePregunta+1} de ${sala.preguntas.length}`;$('jugador-pregunta-texto').textContent=q.texto;const choices=$('jugador-opciones');choices.innerHTML='';const existing=sala.respuestas?.[sala.indicePregunta]?.[jugadorActual];q.opciones.forEach((op,i)=>{const b=document.createElement('button');b.type='button';b.textContent=`${'ABCD'[i]}. ${op}`;b.disabled=!!existing||Date.now()>Number(sala.inicioPregunta||0)+q.segundos*1000;b.addEventListener('click',()=>enviarRespuesta(sala,i));if(existing&&existing.opcion===i)b.classList.add('chosen');choices.appendChild(b)});$('estado-respuesta').textContent=existing?(existing.correcta?'¡Respuesta correcta!':'Respuesta registrada. Sigue participando.'):'Selecciona tu respuesta antes de que termine el tiempo.';pintarRanking('jugador-ranking',sala.jugadores);iniciarReloj(sala)}
+  if(sala.estado==='finalizado')pintarRanking('jugador-ranking-final',sala.jugadores);
+ }
+}
+async function enviarRespuesta(sala,opcion){const q=sala.preguntas[sala.indicePregunta],ruta=ref(db,`salas/${salaActual}/respuestas/${sala.indicePregunta}/${jugadorActual}`);const existente=await get(ruta);if(existente.exists())return;const correcta=opcion===q.correcta,restante=Math.max(0,Number(sala.inicioPregunta)+q.segundos*1000-Date.now());const puntos=correcta?Math.max(100,Math.round(1000*restante/(q.segundos*1000))):0;await set(ruta,{opcion,correcta,puntos,respondidoEn:serverTimestamp()});}
+$('iniciar-juego').addEventListener('click',async()=>{const preguntas=leerPreguntas(),estado=$('estado-juego');const invalida=preguntas.findIndex(q=>!q.texto||q.opciones.some(x=>!x));if(invalida>=0){estado.textContent=`Completa la pregunta ${invalida+1} y sus cuatro alternativas.`;return}if(!preguntas.length){estado.textContent='Agrega al menos una pregunta.';return}if(!confirm(`¿Iniciar el concurso con ${preguntas.length} pregunta(s)? Los participantes ya no podrán entrar.`))return;try{$('iniciar-juego').disabled=true;await update(ref(db,`salas/${salaActual}`),{preguntas,indicePregunta:0,inicioPregunta:Date.now(),estado:'jugando'});estado.textContent='¡Concurso iniciado!'}catch(e){estado.textContent='No se pudo iniciar: '+e.message;$('iniciar-juego').disabled=false}});
+$('siguiente-pregunta').addEventListener('click',async()=>{const snap=await get(ref(db,`salas/${salaActual}`));if(snap.exists())await avanzarPregunta(salaActual,snap.val())});
+async function escucharSala(codigo){onValue(ref(db,`salas/${codigo}`),async snap=>{if(!snap.exists())return;const sala=snap.val();if(rolActual==='anfitrion'&&sala.estado==='jugando')await actualizarPuntos(codigo,sala);mostrarPantallaSala(sala)});}
+$('crear-concurso').addEventListener('click',async()=>{const nombre=$('nombre-anfitrion').value.trim(),titulo=$('titulo-concurso').value.trim(),estado=$('crear-estado');if(!nombre||!titulo){estado.textContent='Completa tu nombre y el nombre del concurso.';return}estado.textContent='Creando tu sala…';$('crear-concurso').disabled=true;try{let codigo,existe=true;for(let i=0;i<8&&existe;i++){codigo=nuevoPin();existe=(await get(ref(db,`salas/${codigo}`))).exists()}if(existe)throw Error('No se pudo generar un PIN. Intenta otra vez.');await set(ref(db,`salas/${codigo}`),{titulo,anfitrion:nombre,estado:'esperando',creadoEn:serverTimestamp(),jugadores:{},respuestas:{}});salaActual=codigo;rolActual='anfitrion';$('pin-generado').textContent=codigo;$('titulo-sala').textContent=titulo;$('lobby-anfitrion').classList.add('show');estado.textContent='Sala creada correctamente. Comparte el QR o el PIN.';prepararQR(codigo);mostrarJugadores(codigo,'lista-anfitrion','contador-jugadores');escucharSala(codigo)}catch(e){console.error(e);estado.textContent='No se pudo crear la sala: '+(e.message||'revisa Firebase')}finally{$('crear-concurso').disabled=false}});
+$('unirse-concurso').addEventListener('click',async()=>{const codigo=$('codigo-sala').value.trim(),nombre=$('nombre-jugador').value.trim(),estado=$('unir-estado');if(!/^[0-9]{6}$/.test(codigo)){estado.textContent='Escribe un PIN válido de 6 números.';return}if(!nombre){estado.textContent='Escribe tu nombre para entrar.';return}estado.textContent='Buscando la sala…';$('unirse-concurso').disabled=true;try{const snap=await get(ref(db,`salas/${codigo}`));if(!snap.exists()){estado.textContent='No encontramos esa sala. Verifica el PIN.';return}const sala=snap.val();if(sala.estado!=='esperando'){estado.textContent='Este concurso ya comenzó o terminó.';return}const jugadorRef=push(ref(db,`salas/${codigo}/jugadores`));await set(jugadorRef,{nombre,puntos:0,unidoEn:serverTimestamp()});salaActual=codigo;jugadorActual=jugadorRef.key;rolActual='jugador';$('confirmacion-jugador').textContent=`Concurso: ${sala.titulo}. Organiza: ${sala.anfitrion}.`; $('lobby-jugador').classList.add('show');estado.textContent='Ingreso exitoso.';mostrarJugadores(codigo,'lista-jugador');escucharSala(codigo)}catch(e){console.error(e);estado.textContent='No se pudo entrar: '+(e.message||'revisa Firebase')}finally{$('unirse-concurso').disabled=false}});
+const pinDesdeQR=new URLSearchParams(location.search).get('pin');if(pinDesdeQR&&/^[0-9]{6}$/.test(pinDesdeQR)){$('codigo-sala').value=pinDesdeQR;showPanel('unir');$('nombre-jugador').focus()}
+$('crear-estado').textContent='Firebase conectado. Ya puedes crear una sala.';$('unir-estado').textContent=pinDesdeQR?'PIN recibido desde el QR. Escribe tu nombre para entrar.':'Firebase conectado. Ingresa el PIN de tu organizador.';
 </script>
-</body></html>
+</body>
+</html>
